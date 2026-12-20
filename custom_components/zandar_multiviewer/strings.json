@@ -1,0 +1,236 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zandar DX MultiViewer",
+        "description": "Enter the address of the Ethernet-to-serial bridge connected to the unit's RS232 port. Only one connection to the bridge is allowed at a time, so close anything else using it first.",
+        "data": {
+          "host": "Bridge IP address or host name",
+          "port": "TCP port for the unit's serial port",
+          "input_count": "Number of inputs on the unit"
+        }
+      },
+      "reconfigure": {
+        "title": "Zandar DX MultiViewer bridge",
+        "data": {
+          "host": "Bridge IP address or host name",
+          "port": "TCP port for the unit's serial port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the bridge at that address and port. Check nothing else is connected to it.",
+      "no_answer": "Connected, but the unit did not answer a status request. Check the cable, the baud rate (57600) and that the unit is on."
+    },
+    "abort": {
+      "already_configured": "That bridge and port is already set up.",
+      "reconfigure_successful": "The address was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zandar DX › Settings",
+        "description": "{result}\n\nChanges are saved as you go. Choose Finish to close.",
+        "menu_options": {
+          "polling": "Polling",
+          "temperature": "Temperature alert",
+          "inputs": "Inputs and layouts",
+          "about": "About",
+          "finish": "Finish"
+        }
+      },
+      "polling": {
+        "title": "Zandar DX › Polling",
+        "description": "{result}\n\nChoose an item to change how often it is read.",
+        "menu_options": {
+          "poll_sync": "Signal status",
+          "poll_alarm": "Alarms",
+          "poll_temp": "Temperature",
+          "poll_clock": "Unit clock",
+          "poll_gpi": "GPI",
+          "back_to_init": "Back"
+        }
+      },
+      "poll_sync": {
+        "title": "Zandar DX › Polling › Signal status",
+        "description": "Currently: {now}. Choose how often signal status is read, as HH:MM:SS (1 second to 24 hours), or tick Disable. Disabled items show as unknown, and their Refresh button still works.",
+        "data": {
+          "interval": "Interval",
+          "disable": "Disable polling",
+          "back": "Back without saving"
+        }
+      },
+      "poll_alarm": {
+        "title": "Zandar DX › Polling › Alarms",
+        "description": "Currently: {now}. Choose how often the alarms is read, as HH:MM:SS (1 second to 24 hours), or tick Disable. Disabled items show as unknown, and their Refresh button still works.",
+        "data": {
+          "interval": "Interval",
+          "disable": "Disable polling",
+          "back": "Back without saving"
+        }
+      },
+      "poll_temp": {
+        "title": "Zandar DX › Polling › Temperature",
+        "description": "Currently: {now}. Choose how often the temperature is read, as HH:MM:SS (1 second to 24 hours), or tick Disable. Disabled items show as unknown, and their Refresh button still works.",
+        "data": {
+          "interval": "Interval",
+          "disable": "Disable polling",
+          "back": "Back without saving"
+        }
+      },
+      "poll_clock": {
+        "title": "Zandar DX › Polling › Unit clock",
+        "description": "Currently: {now}. Choose how often the unit clock is read, as HH:MM:SS (1 second to 24 hours), or tick Disable. Disabled items show as unknown, and their Refresh button still works.",
+        "data": {
+          "interval": "Interval",
+          "disable": "Disable polling",
+          "back": "Back without saving"
+        }
+      },
+      "poll_gpi": {
+        "title": "Zandar DX › Polling › GPI",
+        "description": "Currently: {now}. Choose how often the GPI lines is read, as HH:MM:SS (1 second to 24 hours), or tick Disable. Disabled items show as unknown, and their Refresh button still works.",
+        "data": {
+          "interval": "Interval",
+          "disable": "Disable polling",
+          "back": "Back without saving"
+        }
+      },
+      "temperature": {
+        "title": "Zandar DX › Temperature alert",
+        "description": "The Temperature high sensor turns on when the reading stays at or above the threshold for the hold time, and off again 2 °C below it. There is no threshold until you set one. The sensor's position inside the unit is not known, so pick a threshold from your own readings.",
+        "data": {
+          "threshold": "Threshold (°C)",
+          "hold": "Hold time",
+          "remove": "Remove the threshold",
+          "back": "Back without saving"
+        }
+      },
+      "inputs": {
+        "title": "Zandar DX › Inputs and layouts",
+        "description": "Layout buttons are offered only if the layout fits the number of inputs, unless you choose to show all. Entities are updated when this dialogue closes.",
+        "data": {
+          "input_count": "Number of inputs",
+          "show_all_layouts": "Show every layout button",
+          "back": "Back without saving"
+        }
+      },
+      "about": {
+        "title": "Zandar DX › About",
+        "description": "Zandar DX MultiViewer 0.1.0. Talking to the bridge at {host}:{port}. Press Submit to go back."
+      }
+    },
+    "error": {
+      "interval_range": "Choose a time from 00:00:01 to 24:00:00."
+    }
+  },
+  "services": {
+    "set_pip_label": {
+      "name": "Set PiP label",
+      "description": "Changes the label of a PiP. Colours are palette values in hex. Colours and position are positional on the unit: give foreground and background together, and x and y only with colours.",
+      "fields": {
+        "pip": {
+          "name": "PiP",
+          "description": "PiP number, 1 to 16."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Up to 16 characters: letters, digits, space and + # = - . /"
+        },
+        "foreground": {
+          "name": "Foreground colour",
+          "description": "Palette value in hex, such as 0x0F."
+        },
+        "background": {
+          "name": "Background colour",
+          "description": "Palette value in hex, such as 0x00."
+        },
+        "x": {
+          "name": "X position",
+          "description": "Horizontal text position in pixels."
+        },
+        "y": {
+          "name": "Y position",
+          "description": "Vertical text position in pixels."
+        }
+      }
+    },
+    "set_caption": {
+      "name": "Set caption",
+      "description": "Sets the caption text on the output display.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "Up to 16 characters: letters, digits, space and + # = - . /"
+        },
+        "foreground": {
+          "name": "Foreground colour",
+          "description": "Palette value in hex."
+        },
+        "background": {
+          "name": "Background colour",
+          "description": "Palette value in hex."
+        },
+        "x": {
+          "name": "X position",
+          "description": "0 to 719."
+        },
+        "y": {
+          "name": "Y position",
+          "description": "0 to 576."
+        }
+      }
+    },
+    "set_background_colour": {
+      "name": "Set background colour",
+      "description": "Selects the background colour by its palette value in hex, such as 54 for red.",
+      "fields": {
+        "colour": {
+          "name": "Colour",
+          "description": "Palette value in hex."
+        }
+      }
+    },
+    "freeze_pip": {
+      "name": "Freeze PiP",
+      "description": "Freezes the video in a PiP.",
+      "fields": {
+        "pip": {
+          "name": "PiP",
+          "description": "PiP number, 1 to 16."
+        }
+      }
+    },
+    "unfreeze_pip": {
+      "name": "Unfreeze PiP",
+      "description": "Unfreezes the video in a PiP.",
+      "fields": {
+        "pip": {
+          "name": "PiP",
+          "description": "PiP number, 1 to 16."
+        }
+      }
+    },
+    "full_screen": {
+      "name": "Full screen",
+      "description": "Shows one input full screen. Use the Return from full screen button to go back.",
+      "fields": {
+        "input": {
+          "name": "Input",
+          "description": "Input number, 1 to 16."
+        }
+      }
+    },
+    "set_gpo": {
+      "name": "Set GPO",
+      "description": "Writes all 16 general-purpose output lines at once as a 16-bit value. The unit cannot report the outputs back, so nothing shows their state.",
+      "fields": {
+        "value": {
+          "name": "Value",
+          "description": "0 to 65535; bit 0 is GPO_0."
+        }
+      }
+    }
+  }
+}

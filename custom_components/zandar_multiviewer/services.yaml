@@ -1,0 +1,130 @@
+set_pip_label:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    pip:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    text:
+      required: true
+      example: "Camera 1"
+      selector:
+        text:
+    foreground:
+      example: "0x0F"
+      selector:
+        text:
+    background:
+      example: "0x00"
+      selector:
+        text:
+    x:
+      selector:
+        number:
+          min: 0
+          max: 719
+          mode: box
+    y:
+      selector:
+        number:
+          min: 0
+          max: 576
+          mode: box
+set_caption:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    text:
+      required: true
+      example: "ZANDAR DX"
+      selector:
+        text:
+    foreground:
+      example: "0x0F"
+      selector:
+        text:
+    background:
+      example: "0x00"
+      selector:
+        text:
+    x:
+      selector:
+        number:
+          min: 0
+          max: 719
+          mode: box
+    y:
+      selector:
+        number:
+          min: 0
+          max: 576
+          mode: box
+set_background_colour:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    colour:
+      required: true
+      example: "54"
+      selector:
+        text:
+freeze_pip:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    pip:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+unfreeze_pip:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    pip:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+full_screen:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    input:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+set_gpo:
+  target:
+    device:
+      integration: zandar_multiviewer
+  fields:
+    value:
+      required: true
+      example: 255
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
