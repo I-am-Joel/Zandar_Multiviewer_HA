@@ -60,14 +60,23 @@ def check_allowed(command: str) -> None:
 
 
 def strip_reply(command: str, raw: str) -> str:
-    """Remove the echo, prompt and blank lines from a raw reply."""
+    """Remove the echo, prompt and blank lines from a raw reply.
+
+    The unit's echo is not followed by a line break, so the reply starts on the
+    same line as the echoed command (for example ``READ_TEMP39``).
+    """
     lines = [
         line.strip() for line in raw.replace("\r", "\n").split("\n") if line.strip()
     ]
     cmd = command.strip().upper()
-    if lines and lines[0].upper().lstrip(">").strip().startswith(cmd):
-        lines = lines[1:]
-    text = "\n".join(lines).strip()
+    if lines:
+        first = lines[0].lstrip(">").lstrip()
+        if first.upper().startswith(cmd):
+            rest = first[len(cmd) :].strip()
+            lines = ([rest] if rest else []) + lines[1:]
+        else:
+            lines[0] = first
+    text = "\n".join(line for line in lines if line).strip()
     text = text.removeprefix(">").strip()
     return text.removesuffix(">").strip()
 

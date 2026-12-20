@@ -13,6 +13,7 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import callback
+from homeassistant.loader import async_get_integration
 from homeassistant.helpers.selector import (
     BooleanSelector,
     DurationSelector,
@@ -125,8 +126,6 @@ class ZandarConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             host = user_input[CONF_HOST].strip()
             port = int(user_input[CONF_PORT])
-            await self.async_set_unique_id(f"{host}:{port}")
-            self._abort_if_unique_id_configured()
             try:
                 answers, has_temp = await _test_unit(host, port)
             except ZandarError:
@@ -135,6 +134,12 @@ class ZandarConfigFlow(ConfigFlow, domain=DOMAIN):
                 if not answers:
                     errors["base"] = "no_answer"
                 else:
+                    # Reserve the ID only now, so an interrupted attempt never
+                    # holds it, and a stale one cannot block this one.
+                    await self.async_set_unique_id(
+                        f"{host}:{port}", raise_on_progress=False
+                    )
+                    self._abort_if_unique_id_configured()
                     return self.async_create_entry(
                         title=NAME,
                         data={
@@ -429,6 +434,9 @@ class ZandarOptionsFlow(OptionsFlow):
             step_id="about",
             data_schema=vol.Schema({}),
             description_placeholders={
+                "version": str(
+                    (await async_get_integration(self.hass, DOMAIN)).version
+                ),
                 "host": self.config_entry.data[CONF_HOST],
                 "port": str(self.config_entry.data[CONF_PORT]),
             },

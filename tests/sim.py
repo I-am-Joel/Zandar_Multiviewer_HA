@@ -41,6 +41,10 @@ class SimUnit:
         self.commands: list[str] = []
         self.silent = False
         self.echo = True
+        # "same_line" is what the real unit does: the reply follows the echo
+        # with no line break. "new_line" is the older assumption.
+        self.echo_style = "same_line"
+        self.chunked = False
         self.garbage = False
         self.connections = 0
         self.port = 0
@@ -116,12 +120,22 @@ class SimUnit:
                         continue
                     self.commands.append(line)
                     body = self.reply(line)
-                    text = (f"{line}\r\n" if self.echo else "\r\n") + (
-                        f"{body}\r\n" if body else ""
-                    )
+                    if not self.echo:
+                        text = ""
+                    elif self.echo_style == "new_line":
+                        text = f"{line}\r\n"
+                    else:
+                        text = line
+                    text += f"{body}\r\n" if body else "\r\n"
                     text += ">"
-                    writer.write(text.encode())
-                    await writer.drain()
+                    if self.chunked:
+                        for ch in text:
+                            writer.write(ch.encode())
+                            await writer.drain()
+                            await asyncio.sleep(0.002)
+                    else:
+                        writer.write(text.encode())
+                        await writer.drain()
         except ConnectionError, OSError:
             pass
         finally:

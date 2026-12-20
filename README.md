@@ -2,7 +2,7 @@
 
 Control and monitor a Zandar Technologies **DX Series** multiviewer from Home Assistant, over its RS232 command line through an Ethernet-to-serial bridge.
 
-**Version 0.1.0.** Developed and tested against a **DX-16**. The DX-4, DX-8 and DX-12 use the same command set in the same user guide, so they are expected to work, but they are **unverified**: choose the number of inputs when you add the unit. Only the DX Series is covered.
+**Version 0.1.1.** Developed and tested against a **DX-16**. The DX-4, DX-8 and DX-12 use the same command set in the same user guide, so they are expected to work, but they are **unverified**: choose the number of inputs when you add the unit. Only the DX Series is covered.
 
 ## What you need
 

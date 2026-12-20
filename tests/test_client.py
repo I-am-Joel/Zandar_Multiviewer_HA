@@ -157,3 +157,36 @@ def test_parsers() -> None:
     assert parse_hex("banana") is None
     assert parse_int("39") == 39
     assert parse_int("FC") is None
+
+
+def test_strip_reply_real_unit_bytes() -> None:
+    """The real unit puts the reply on the echo's line (captured 20 Dec 2026)."""
+    assert strip_reply("READ_SYNC_STATUS", "READ_SYNC_STATUS0\r\n>") == "0"
+    assert strip_reply("READ_TEMP", "READ_TEMP39\r\n>") == "39"
+    assert strip_reply("READ_ALARM", "READ_ALARM|FF7F|0|2|\r\n>") == "|FF7F|0|2|"
+    assert strip_reply("NOPE", "NOPEFC\r\n>") == "FC"
+    assert strip_reply("FONT_SIZE 9", "FONT_SIZE 9FS\r\n>") == "FS"
+    assert strip_reply("DISPLAY 4", "DISPLAY 4\r\n>") == ""
+    assert strip_reply("read_temp", "read_temp39\r\n>") == "39"
+    assert strip_reply("READ_CLOCK", "READ_CLOCK20-12-26 12:01:14\r\n>") == (
+        "20-12-26 12:01:14"
+    )
+
+
+@pytest.mark.parametrize("chunked", [False, True])
+@pytest.mark.parametrize("style", ["same_line", "new_line"])
+@pytest.mark.parametrize("echo", [True, False])
+async def test_every_reply_format(sim, echo, style, chunked) -> None:
+    """Replies read the same whatever the echo style, with or without echo."""
+    sim.echo, sim.echo_style, sim.chunked = echo, style, chunked
+    client = ZandarClient("127.0.0.1", sim.port)
+    try:
+        assert await client.async_command("READ_SYNC_STATUS") == "0080"
+        assert await client.async_command("READ_TEMP") == "39"
+        assert await client.async_command("BORDER_ON") == ""
+        with pytest.raises(ZandarRefused):
+            await client.async_command("NOPE")
+        with pytest.raises(ZandarRefused):
+            await client.async_command("FONT_SIZE 9")
+    finally:
+        await client.async_close()

@@ -118,7 +118,7 @@
       },
       "about": {
         "title": "Zandar DX › About",
-        "description": "Zandar DX MultiViewer 0.1.0. Talking to the bridge at {host}:{port}. Press Submit to go back."
+        "description": "Zandar DX MultiViewer {version}. Talking to the bridge at {host}:{port}. Press Submit to go back."
       }
     },
     "error": {

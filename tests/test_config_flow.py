@@ -266,3 +266,47 @@ async def test_input_count_change_reloads_once_on_close(hass, make_entry) -> Non
     )
     assert entry.options[CONF_INPUT_COUNT] == 4
     await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_stale_attempt_does_not_block_a_new_one(hass, sim) -> None:
+    """A failed or abandoned attempt leaves nothing behind that blocks the next."""
+    sim.silent = True
+    first = await _start(hass)
+    first = await hass.config_entries.flow.async_configure(
+        first["flow_id"],
+        {"host": "127.0.0.1", "port": sim.port, "input_count": "16"},
+    )
+    assert first["errors"] == {"base": "cannot_connect"}
+    # The first flow is still open on the form, as after a browser refresh.
+    sim.silent = False
+    second = await _start(hass)
+    second = await hass.config_entries.flow.async_configure(
+        second["flow_id"],
+        {"host": "127.0.0.1", "port": sim.port, "input_count": "16"},
+    )
+    assert second["type"] is FlowResultType.CREATE_ENTRY
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_unique_id_not_held_during_the_connection_test(hass, sim) -> None:
+    """No ID is reserved until the unit has answered."""
+    result = await _start(hass)
+    sim.garbage = True
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {"host": "127.0.0.1", "port": sim.port, "input_count": "16"},
+    )
+    assert result["errors"] == {"base": "no_answer"}
+    flow = hass.config_entries.flow._progress[result["flow_id"]]
+    assert flow.unique_id is None
+
+
+async def test_about_shows_the_real_version(hass, make_entry) -> None:
+    """The About screen reports the manifest version."""
+    entry = make_entry()
+    await setup(hass, entry)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await _menu(hass, result["flow_id"], "about")
+    assert result["description_placeholders"]["version"] == "0.1.1"
+    await hass.config_entries.async_unload(entry.entry_id)
